@@ -32,10 +32,11 @@
 		<c:choose>
 			<c:when test="${sessionScope.usuario == null}">
 				<li><a href="login">Iniciar sesión</a></li>
+				<li><a href="registro">Registrarse</a></li>
 			</c:when>
 			<c:otherwise>
 				<li><a href="logout">Cerrar sesión</a></li>
 			</c:otherwise>
 		</c:choose>
-		<li><a href="registro">Registrarse</a></li>
+		
 	</ul>
