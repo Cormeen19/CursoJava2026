@@ -2,7 +2,9 @@ package com.ipartek.formacion.amazonia.modelos;
 
 import java.util.Objects;
 
-public class Cliente {
+import com.ipartek.formacion.bibliotecas.accesodatos.Identificable;
+
+public class Cliente implements Identificable<Long>{
 	private Long id;
 	private String nombre;
 	private String apellidos;
