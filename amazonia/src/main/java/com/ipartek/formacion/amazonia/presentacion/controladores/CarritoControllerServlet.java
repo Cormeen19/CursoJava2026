@@ -26,27 +26,33 @@ public class CarritoControllerServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		String op = request.getParameter("op");
-		HttpSession sesion = request.getSession();
-		Carrito carrito = (Carrito) sesion.getAttribute("carrito");
-		if ("eliminar".equals(op)) {
-			Long idProducto = Long.valueOf(request.getParameter("id"));
+		// Recoger la información de la petición
+		Carrito carrito = (Carrito) request.getSession().getAttribute("carrito");
 
-			if (carrito != null) {
-				carrito.eliminarLinea(idProducto);
-				sesion.setAttribute("carrito", carrito);
-			}
-		} else if ("vaciar".equals(op) && carrito != null) {
-			carrito.vaciarCarrito();
-			sesion.setAttribute("carrito",carrito);
-		}
-		// Recoger la informacion de la peticion
-		// Convertir los datos que lo necesitan
+		String sId = request.getParameter("id");
+		String sCantidad = request.getParameter("cantidad");
+		String op = request.getParameter("op");
+
+		// Convertir los datos que lo necesiten
+		Long id = sId == null ? null : Long.parseLong(sId);
+		Integer cantidad = sCantidad == null ? null : Integer.parseInt(sCantidad);
+
 		// Crear modelos basados en esos datos
-		// Ejecutar la logica de negocio
+		// Ejecutar la lógica de negocio
+		if (op != null) {
+			switch (op) {
+			case "eliminar" -> carrito.eliminarLinea(id);
+			case "vaciar" -> request.getSession().setAttribute("carrito", new Carrito());
+			}
+		}
+
+		if (id != null && cantidad != null) {
+			carrito.setCantidad(id, cantidad);
+		}
+		
 		// Crear modelo para la siguiente vista
-		// Mostrar la siguiente vista
-		request.getRequestDispatcher("/WEB-INF/vistas/carrito.jsp").forward(request, response);
+				// Mostrar la siguiente vista
+				request.getRequestDispatcher("/WEB-INF/vistas/carrito.jsp").forward(request, response);
 	}
 
 }

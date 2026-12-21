@@ -22,7 +22,13 @@
 			<tr>
 				<th>${l.producto.nombre}</th>
 				<td><fmt:formatNumber type="currency" value="${l.producto.precio}" /></td>
-				<td>${l.cantidad}</td>
+				<td><form action="carrito">
+						<input type="hidden" name="id" value="${l.producto.id}">
+						
+						<a href="carrito?id=${l.producto.id}&cantidad=${l.cantidad-1}">-</a>
+						<input name="cantidad" value="${l.cantidad}">
+						<a href="carrito?id=${l.producto.id}&cantidad=${l.cantidad+1}">+</a>
+					</form></td>
 				<td><fmt:formatNumber type="currency" value="${l.importe}" /></td>
 				<td><fmt:formatNumber type="currency" value="${l.iva}" /></td>
 				<td><fmt:formatNumber type="currency" value="${l.total}" /></td>
