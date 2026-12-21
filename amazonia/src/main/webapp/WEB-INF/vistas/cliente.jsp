@@ -3,6 +3,7 @@
 <%@ include file="/WEB-INF/vistas/includes/cabecera.jsp" %>
 
 <form action="cliente" method="post">
+	<input type="hidden" name="email" value="${usuario.email}">
 	<input type="hidden" name="id" value="${cliente.id}">
 	<input name="nombre" value="${cliente.nombre}" placeholder="Nombre"> 
 	<input name="apellidos" value="${cliente.apellidos}" placeholder="Apellidos">

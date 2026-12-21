@@ -81,6 +81,14 @@ public class DaoUsuarioMySql extends JdbcDao<Usuario> implements DaoUsuario {
 		return usuario;
 	}
 
+	@Override
+	public void actualizarCliente(Long idCliente, String email) {
+		String sql = "UPDATE usuarios SET clientes_id = ? WHERE email = ?";
+
+	    JDBC.ejecutarCambio(sql, idCliente, email);
+		
+	}
+
 	
 
 }
