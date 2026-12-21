@@ -17,7 +17,7 @@ public class DaoFacturaMySql implements DaoFactura {
 
 	private static final String SQL_ULTIMO_NUMERO_FACTURA = "SELECT ultima_factura()";
 	
-	private static final String SQL_CREAR_FACTURA = "CALL crear_factura()";
+	private static final String SQL_CREAR_FACTURA = "CALL crear_factura(?)";
 
 	public static final MapeadorSelect<Factura> MAPEADOR_OBTENER_POR_ID = rs -> {
 		// @formatter:off
@@ -78,7 +78,8 @@ public class DaoFacturaMySql implements DaoFactura {
 
 	@Override
 	public Factura crearFactura(Long idCliente) {
-		return JDBC.ejecutarConsultaUno(SQL_CREAR_FACTURA,MAPEADOR_OBTENER_POR_ID, idCliente).orElse(null);
+		return JDBC.ejecutarConsultaUno(SQL_CREAR_FACTURA, MAPEADOR_OBTENER_POR_ID, idCliente)
+				.orElse(null);
 	}
 
 }
