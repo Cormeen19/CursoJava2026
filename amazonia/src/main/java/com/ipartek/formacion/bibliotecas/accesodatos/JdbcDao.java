@@ -11,11 +11,11 @@ public class JdbcDao<T extends Identificable<Long>> implements DaoJ<T> {
 	private final MapeadorSelect<T> mapeadorSelect;
 	private final MapeadorCambio<T> mapeadorCambio;
 
-	private final String sqlSelect;
-	private final String sqlSelectId;
-	private final String sqlInsert;
-	private final String sqlUpdate;
-	private final String sqlDelete;
+	protected String sqlSelect;
+	protected String sqlSelectId;
+	protected String sqlInsert;
+	protected String sqlUpdate;
+	protected String sqlDelete;
 
 	public JdbcDao(MapeadorSelect<T> mapeadorSelect, MapeadorCambio<T> mapeadorCambio,  String tabla, String... campos) {
 		this.mapeadorCambio = mapeadorCambio;

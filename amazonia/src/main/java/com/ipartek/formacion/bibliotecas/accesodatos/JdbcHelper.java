@@ -26,7 +26,7 @@ public class JdbcHelper {
 		try {
 			Class.forName(jdbcDriver);
 		} catch (ClassNotFoundException e) {
-			throw new AccesoDatosExceptionJ("No se ha podido cargar el driver",e);
+			throw new AccesoDatosExceptionJ("No se ha podido cargar el driver", e);
 		}
 	}
 
@@ -86,8 +86,7 @@ public class JdbcHelper {
 		return pst;
 	}
 
-	public <T> Optional<T> ejecutarConsultaUno(String sql, MapeadorSelect<T> mapeador,
-			Object... args) {
+	public <T> Optional<T> ejecutarConsultaUno(String sql, MapeadorSelect<T> mapeador, Object... args) {
 		Iterable<T> objetos = ejecutarConsulta(sql, mapeador, args);
 
 		if (objetos.iterator().hasNext()) {
@@ -103,12 +102,16 @@ public class JdbcHelper {
 
 			int numeroRegistrosModificados = pst.executeUpdate();
 
-			if (numeroRegistrosModificados != 1) {
-				throw new AccesoDatosExceptionJ(String.format("¡Se han cambiado %s registros!",
-						numeroRegistrosModificados));
+			if (numeroRegistrosModificados > 1) {
+				throw new AccesoDatosExceptionJ(
+						String.format("¡Se han cambiado %s registros!", numeroRegistrosModificados));
 			}
 
-			ResultSet rs = pst.getGeneratedKeys();
+			ResultSet rs = pst.getResultSet();
+
+			if (rs == null) {
+				rs = pst.getGeneratedKeys();
+			}
 
 			if (rs.next()) {
 				Long id = rs.getLong(1);
