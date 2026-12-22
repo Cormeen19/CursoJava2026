@@ -31,7 +31,7 @@ CREATE TABLE `clientes` (
   `nif` char(9) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `nif_UNIQUE` (`nif`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,7 +40,7 @@ CREATE TABLE `clientes` (
 
 LOCK TABLES `clientes` WRITE;
 /*!40000 ALTER TABLE `clientes` DISABLE KEYS */;
-INSERT INTO `clientes` VALUES (1,'Juan','Pablo','12345678Z'),(8,'Pepe','Perez','12345678A');
+INSERT INTO `clientes` VALUES (1,'Pepe','Pérez','87654321Z'),(2,'Juan','Juanes','13243546Z');
 /*!40000 ALTER TABLE `clientes` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -94,7 +94,7 @@ CREATE TABLE `facturas` (
   UNIQUE KEY `numero_UNIQUE` (`numero`),
   KEY `fk_facturas_clientes_idx` (`clientes_id`),
   CONSTRAINT `fk_facturas_clientes` FOREIGN KEY (`clientes_id`) REFERENCES `clientes` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -103,7 +103,7 @@ CREATE TABLE `facturas` (
 
 LOCK TABLES `facturas` WRITE;
 /*!40000 ALTER TABLE `facturas` DISABLE KEYS */;
-INSERT INTO `facturas` VALUES (1,'2026-0001','2026-12-17',1),(3,'2026-0002','2026-12-17',1),(4,'2026-0003','2026-12-17',8),(5,'2026-0004','2026-12-21',1),(6,'2026-0005','2026-12-21',1),(7,'2026-0006','2026-12-21',1),(8,'2026-0007','2026-12-21',1),(9,'2026-0008','2026-12-21',1),(10,'2026-0009','2026-12-21',1);
+INSERT INTO `facturas` VALUES (1,'2025-0001','2025-12-16',1),(3,'2025-0002','2025-12-16',1),(6,'2025-0003','2025-12-17',1),(7,'2025-0004','2025-12-17',1),(9,'2025-0005','2025-12-17',2),(10,'2025-0006','2025-12-17',2),(11,'2025-0007','2025-12-17',2),(12,'2026-0001','2026-12-17',1),(13,'2026-0002','2026-12-17',1),(14,'2026-0003','2026-12-21',1),(15,'2026-0004','2026-12-21',1),(16,'2026-0005','2026-12-21',1),(17,'2026-0006','2026-12-21',1),(18,'2026-0007','2026-12-21',1),(19,'2026-0008','2026-12-21',1);
 /*!40000 ALTER TABLE `facturas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -132,7 +132,7 @@ CREATE TABLE `facturas_tiene_productos` (
 
 LOCK TABLES `facturas_tiene_productos` WRITE;
 /*!40000 ALTER TABLE `facturas_tiene_productos` DISABLE KEYS */;
-INSERT INTO `facturas_tiene_productos` VALUES (1,2,6),(1,3,5),(3,2,5),(3,7,7),(4,2,13),(5,2,3),(5,6,6),(6,6,4),(6,7,5),(7,3,3),(7,7,3),(8,2,4),(8,6,4);
+INSERT INTO `facturas_tiene_productos` VALUES (1,2,1),(3,1,1),(3,2,2),(3,4,1),(3,5,1),(6,2,2),(6,4,1),(7,4,1),(9,2,2),(10,1,1),(10,2,2),(11,1,3),(11,2,5),(12,1,1),(12,5,2),(13,1,1),(13,5,2),(14,2,2),(15,2,3),(19,4,2),(19,5,1);
 /*!40000 ALTER TABLE `facturas_tiene_productos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -196,8 +196,9 @@ CREATE TABLE `productos` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `nombre` varchar(50) NOT NULL,
   `precio` decimal(38,2) NOT NULL,
+  `borrado` tinyint NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -206,8 +207,142 @@ CREATE TABLE `productos` (
 
 LOCK TABLES `productos` WRITE;
 /*!40000 ALTER TABLE `productos` DISABLE KEYS */;
-INSERT INTO `productos` VALUES (2,'Monitoraaaaa',123.45),(3,'Teclado',12.45),(6,'Botella',3.45),(7,'Baloooooooon',25.00);
+INSERT INTO `productos` VALUES (1,'Portátil',1234.56,0),(2,'Monitor',123.45,0),(4,'Ratón',12.34,0),(5,'Teclado',23.45,0),(7,'Nuevo',43.21,0),(8,'Otro',12.34,1),(10,'NUEVO',12.34,0),(11,'NUEVO2',123.45,0);
 /*!40000 ALTER TABLE `productos` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`admin`@`localhost`*/ /*!50003 TRIGGER `productos_BEFORE_INSERT` BEFORE INSERT ON `productos` FOR EACH ROW BEGIN
+
+IF NEW.precio < 0 THEN
+	SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'NO se admiten precios negativos';
+END IF;
+
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`admin`@`localhost`*/ /*!50003 TRIGGER `productos_AFTER_INSERT` AFTER INSERT ON `productos` FOR EACH ROW BEGIN
+
+INSERT INTO productos_log (fecha, evento, productos_id) VALUES (CURRENT_TIMESTAMP, 'INSERT', NEW.id);
+
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`admin`@`localhost`*/ /*!50003 TRIGGER `productos_BEFORE_UPDATE` BEFORE UPDATE ON `productos` FOR EACH ROW BEGIN
+
+IF NEW.precio < 0 THEN
+	SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'NO se admiten precios negativos';
+END IF;
+
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`admin`@`localhost`*/ /*!50003 TRIGGER `productos_BEFORE_DELETE` BEFORE DELETE ON `productos` FOR EACH ROW BEGIN
+
+INSERT INTO productos_backup SELECT * FROM productos WHERE id = OLD.id;
+
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+
+--
+-- Table structure for table `productos_backup`
+--
+
+DROP TABLE IF EXISTS `productos_backup`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `productos_backup` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) NOT NULL,
+  `precio` decimal(38,2) NOT NULL,
+  `borrado` tinyint NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `productos_backup`
+--
+
+LOCK TABLES `productos_backup` WRITE;
+/*!40000 ALTER TABLE `productos_backup` DISABLE KEYS */;
+INSERT INTO `productos_backup` VALUES (9,'Otro mas',12.34,0);
+/*!40000 ALTER TABLE `productos_backup` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `productos_log`
+--
+
+DROP TABLE IF EXISTS `productos_log`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `productos_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `fecha` timestamp NOT NULL,
+  `evento` varchar(10) NOT NULL,
+  `productos_id` bigint NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `productos_log`
+--
+
+LOCK TABLES `productos_log` WRITE;
+/*!40000 ALTER TABLE `productos_log` DISABLE KEYS */;
+INSERT INTO `productos_log` VALUES (1,'2026-12-22 09:30:56','INSERT',11);
+/*!40000 ALTER TABLE `productos_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -226,7 +361,7 @@ CREATE TABLE `usuarios` (
   UNIQUE KEY `email_UNIQUE` (`email`),
   KEY `fk_usuarios_clientes1_idx` (`clientes_id`),
   CONSTRAINT `fk_usuarios_clientes1` FOREIGN KEY (`clientes_id`) REFERENCES `clientes` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -235,7 +370,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (4,'pepe@email.net','pepe',8),(8,'juan@email.net','juan',1),(14,'pedro@email.net','pedro',NULL),(15,'jon@gmail.com','jon',NULL),(16,'iñi@email.net','iñi',NULL);
+INSERT INTO `usuarios` VALUES (1,'javier@email.net','javier',NULL),(2,'pepe@email.net','pepe',1),(3,'juan@email.net','juan',2);
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -246,6 +381,48 @@ UNLOCK TABLES;
 --
 -- Dumping routines for database 'java_2993_amazonia'
 --
+/*!50003 DROP FUNCTION IF EXISTS `IVA` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` FUNCTION `IVA`(importe DECIMAL(38,2)) RETURNS int
+    NO SQL
+BEGIN
+
+RETURN importe * 0.21;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP FUNCTION IF EXISTS `SUMAR` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` FUNCTION `SUMAR`(a INTEGER, b INTEGER) RETURNS int
+    NO SQL
+BEGIN
+
+RETURN a + b;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 /*!50003 DROP FUNCTION IF EXISTS `ultima_factura` */;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
@@ -256,11 +433,16 @@ UNLOCK TABLES;
 /*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
-CREATE DEFINER=`admin`@`%` FUNCTION `ultima_factura`() RETURNS char(9) CHARSET utf8mb4
+CREATE DEFINER=`admin`@`localhost` FUNCTION `ultima_factura`() RETURNS char(9) CHARSET utf8mb4
     READS SQL DATA
 BEGIN
-RETURN 
-(SELECT MAX(numero) FROM facturas WHERE numero LIKE CONCAT(EXTRACT(YEAR FROM CURRENT_DATE), '-____'));
+RETURN
+			(SELECT 
+			    MAX(numero)
+			FROM
+			    facturas
+			WHERE
+				numero LIKE CONCAT(EXTRACT(YEAR FROM CURRENT_DATE), '-____'));
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -277,8 +459,9 @@ DELIMITER ;
 /*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
-CREATE DEFINER=`admin`@`%` PROCEDURE `crear_factura`(p_clientes_id BIGINT)
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `crear_factura`(p_clientes_id BIGINT)
 BEGIN
+
 DECLARE v_numero_ultimo CHAR(9);
 DECLARE v_numero_nuevo CHAR(9);
 DECLARE v_anyo INT;
@@ -288,31 +471,92 @@ DECLARE v_bloqueo INT;
 DECLARE EXIT HANDLER FOR SQLEXCEPTION
 BEGIN
 	ROLLBACK;
-    DO RELEASE_LOCK('crear_factura');
-    RESIGNAL;
+	DO RELEASE_LOCK('crear_factura');
+	RESIGNAL;
 END;
 
-SELECT GET_LOCK('crear_factura',10) INTO v_bloqueo;
+SELECT GET_LOCK('crear_factura', 10) INTO v_bloqueo;
 
-IF v_bloqueo <> 1 THEN 
+IF v_bloqueo <> 1 THEN
 	SIGNAL SQLSTATE '45000'
 	SET MESSAGE_TEXT = 'No se pudo obtener el bloqueo de facturas';
 END IF;
+
 START TRANSACTION;
+
 SET v_numero_ultimo = ultima_factura();
- IF v_numero_ultimo IS NOT NULL AND v_numero_ultimo <> '' THEN
-	SET v_anyo = CAST(SUBSTRING_INDEX(v_numero_ultimo,'-',1) AS UNSIGNED);
-    SET v_numero = CAST(SUBSTRING_INDEX(v_numero_ultimo,'-',-1) AS UNSIGNED) + 1;
-else
+
+IF v_numero_ultimo IS NOT NULL AND v_numero_ultimo <> '' THEN
+	SET v_anyo = CAST(SUBSTRING_INDEX(v_numero_ultimo, '-', 1) AS UNSIGNED);
+	SET v_numero = CAST(SUBSTRING_INDEX(v_numero_ultimo, '-', -1) AS UNSIGNED) + 1;
+ELSE
 	SET v_anyo = EXTRACT(YEAR FROM CURRENT_DATE);
-    SET v_numero = 1;
+	SET v_numero = 1;
 END IF;
 
-SET v_numero_nuevo = CONCAT(v_anyo, '-', LPAD(v_numero, 4,'0'));
-INSERT INTO facturas (numero, fecha, clientes_id) VALUES (v_numero_nuevo, CURRENT_DATE, p_clientes_id);
+SET v_numero_nuevo = CONCAT(v_anyo, '-', LPAD(v_numero, 4, '0'));
+
+INSERT INTO facturas (numero, fecha, clientes_id) VALUES 
+			(v_numero_nuevo, CURRENT_DATE, p_clientes_id);
+
 SELECT * FROM factura_vista WHERE f_numero = v_numero_nuevo;
+
 COMMIT;
+
 DO RELEASE_LOCK('crear_factura');
+
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `ejemplo_cursores` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `ejemplo_cursores`()
+BEGIN
+    -- Variables
+    DECLARE v_nombre VARCHAR(50);
+    DECLARE v_precio DECIMAL(38,2);
+    DECLARE fin INT DEFAULT 0;
+
+    -- Declarar el cursor
+    DECLARE cursor_productos CURSOR FOR
+        SELECT nombre, precio
+        FROM productos;
+
+    -- Declarar el manejador para detectar el final
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET fin = 1;
+
+    -- Abrir el cursor
+    OPEN cursor_productos;
+
+    -- Recorrer los registros
+    bucle: LOOP
+
+        FETCH cursor_productos
+        INTO v_nombre, v_precio;
+
+        IF fin = 1 THEN
+            LEAVE bucle;
+        END IF;
+
+        SELECT v_nombre, v_precio;
+
+    END LOOP;
+
+    -- Cerrar el cursor
+    CLOSE cursor_productos;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -329,16 +573,189 @@ DELIMITER ;
 /*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
-CREATE DEFINER=`admin`@`%` PROCEDURE `parametros`(IN entrada VARCHAR(50), OUT salida varchar(50), INOUT entradasalida VARCHAR(50))
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `parametros`(IN entrada VARCHAR(50), OUT salida VARCHAR(50), INOUT entradasalida VARCHAR(50))
 BEGIN
-SELECT 'DENTRO ANTES', entrada, salida, entradasalida;
+	SELECT 'DENTRO ANTES', entrada, salida, entradasalida;
 
 	SET entrada = 'ENTRADA';
     SET salida = 'SALIDA';
     SET entradasalida = 'ENTRADASALIDA';
     
-    SELECT 'DENTRO DESPUES', entrada, salida, entradasalida;
-    
+	SELECT 'DENTRO DESPUÉS', entrada, salida, entradasalida;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_borrar` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_borrar`(p_id BIGINT)
+BEGIN
+-- DELETE FROM productos WHERE id=p_id;
+UPDATE productos SET borrado=1 WHERE id=p_id;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_delete` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_delete`(p_id BIGINT)
+BEGIN
+DELETE FROM productos WHERE id=p_id;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_insertar` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_insertar`(p_nombre VARCHAR(50), p_precio DECIMAL(38,2))
+BEGIN
+INSERT INTO productos (nombre, precio) VALUES (p_nombre, p_precio);
+SELECT LAST_INSERT_ID();
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_modificar` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_modificar`(p_nombre VARCHAR(50), p_precio DECIMAL(38,2), p_id BIGINT)
+BEGIN
+UPDATE productos SET nombre=p_nombre,precio=p_precio WHERE id=p_id AND borrado=0;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_obtener_por_id` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_obtener_por_id`(p_id BIGINT)
+BEGIN
+SELECT * FROM productos WHERE id=p_id AND borrado=0;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_obtener_todos` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_obtener_todos`()
+BEGIN
+SELECT * FROM productos WHERE borrado=0;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_obtener_todos_con_borrados` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_obtener_todos_con_borrados`()
+BEGIN
+SELECT * FROM productos;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_recuperar` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_recuperar`(p_id BIGINT)
+BEGIN
+-- DELETE FROM productos WHERE id=p_id;
+UPDATE productos SET borrado=0 WHERE id=p_id;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `productos_update` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`admin`@`localhost` PROCEDURE `productos_update`(p_id BIGINT, p_nombre VARCHAR(50), p_precio DECIMAL(38,2))
+BEGIN
+UPDATE productos SET nombre=p_nombre,precio=p_precio WHERE id=p_id;
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -358,7 +775,7 @@ DELIMITER ;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`admin`@`%` SQL SECURITY DEFINER */
+/*!50013 DEFINER=`admin`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `factura_lineas_vista` AS select `p`.`id` AS `id`,`p`.`nombre` AS `nombre`,`p`.`precio` AS `precio`,`fp`.`cantidad` AS `cantidad`,`fp`.`facturas_id` AS `f_id` from (`facturas_tiene_productos` `fp` join `productos` `p` on((`fp`.`productos_id` = `p`.`id`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -376,7 +793,7 @@ DELIMITER ;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`admin`@`%` SQL SECURITY DEFINER */
+/*!50013 DEFINER=`admin`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `factura_vista` AS select `f`.`id` AS `f_id`,`f`.`numero` AS `f_numero`,`f`.`fecha` AS `f_fecha`,`c`.`id` AS `c_id`,`c`.`nombre` AS `c_nombre`,`c`.`apellidos` AS `c_apellidos`,`c`.`nif` AS `c_nif` from (`facturas` `f` join `clientes` `c` on((`f`.`clientes_id` = `c`.`id`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -391,4 +808,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-21 11:19:47
+-- Dump completed on 2026-12-22 11:12:42
