@@ -16,11 +16,11 @@ public class DaoVideoJpa implements DaoVideo{
 	@Override
 	public Optional<Video> obtenerPorId(Long id) {
 		return DaoJpa.ejecutarJpa(em -> {
-			var rol = Optional.ofNullable(em.find(Video.class, id));
+			var video = Optional.ofNullable(em.find(Video.class, id));
 			
-			rol.ifPresent(r -> r.getCanal());
+			video.ifPresent(r -> r.getCanal());
 			
-			return rol;
+			return video;
 		});
 	}
 
@@ -43,7 +43,7 @@ public class DaoVideoJpa implements DaoVideo{
 	@Override
 	public void borrar(Long id) {
 		DaoJpa.ejecutarJpa(em -> {
-			em.remove(em.find(Rol.class, id));
+			em.remove(em.find(Video.class, id));
 			return null;
 		});
 	}

@@ -16,11 +16,11 @@ public class DaoCanalJpa implements DaoCanal{
 	@Override
 	public Optional<Canal> obtenerPorId(Long id) {
 		return DaoJpa.ejecutarJpa(em -> {
-			var rol = Optional.ofNullable(em.find(Canal.class, id));
+			var canal = Optional.ofNullable(em.find(Canal.class, id));
 			
-			rol.ifPresent(r -> r.getUsuario());
+			canal.ifPresent(r -> r.getUsuario());
 			
-			return rol;
+			return canal;
 		});
 	}
 
@@ -43,7 +43,7 @@ public class DaoCanalJpa implements DaoCanal{
 	@Override
 	public void borrar(Long id) {
 		DaoJpa.ejecutarJpa(em -> {
-			em.remove(em.find(Rol.class, id));
+			em.remove(em.find(Canal.class, id));
 			return null;
 		});
 	}
