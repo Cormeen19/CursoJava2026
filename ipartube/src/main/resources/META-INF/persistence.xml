@@ -3,17 +3,30 @@
 	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
 	version="2.0">
 
-	<!-- Ponemos este nombre de unidad de persistencia como convención de la clase de biblioteca DaoJpa -->
-	<persistence-unit name="com.ipartek.formacion.bibliotecas.accesodatos">
+	<!-- Ponemos este nombre de unidad de persistencia como convención de la 
+		clase de biblioteca DaoJpa -->
+	<persistence-unit
+		name="com.ipartek.formacion.bibliotecas.accesodatos">
 		<class>com.ipartek.formacion.ipartube.entidades.Rol</class>
 		<class>com.ipartek.formacion.ipartube.entidades.Usuario</class>
+		<class>com.ipartek.formacion.ipartube.entidades.Canal</class>
+		<class>com.ipartek.formacion.ipartube.entidades.Video</class>
 
 		<properties>
 			<!-- Database connection settings -->
-			<property name="jakarta.persistence.jdbc.url"
-				value="jdbc:sqlite:ipartube.db" />
-			<property name="jakarta.persistence.jdbc.user" value="" />
-			<property name="jakarta.persistence.jdbc.password" value="" />
+			<!-- <property name="jakarta.persistence.jdbc.driver" -->
+			<!-- value="org.sqlite.JDBC" /> -->
+			<!-- <property name="jakarta.persistence.jdbc.url" -->
+			<!-- value="jdbc:sqlite:ipartube.db" /> -->
+			<!-- <property name="jakarta.persistence.jdbc.user" value="" /> -->
+			<!-- <property name="jakarta.persistence.jdbc.password" value="" /> -->
+			
+			 <property name="jakarta.persistence.jdbc.driver" 
+			 value="com.mysql.cj.jdbc.Driver" /> 
+			 <property name="jakarta.persistence.jdbc.url" 
+			 value="jdbc:mysql://localhost:3306/java_2993_ipartube" /> 
+			 <property name="jakarta.persistence.jdbc.user" value="admin" /> 
+			 <property name="jakarta.persistence.jdbc.password" value="1234" /> 
 
 			<!-- Automatically export the schema -->
 			<property
